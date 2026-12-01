@@ -1,0 +1,19 @@
+{
+  "name": "personal-book-library",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "Backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,magenta \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "npm --workspace Backend run dev",
+    "dev:client": "npm --workspace frontend run dev",
+    "build": "npm --workspace frontend run build",
+    "start": "npm --workspace Backend start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
