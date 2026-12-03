@@ -20,6 +20,8 @@ A simple MERN book library with signup/login, JWT sessions, bcrypt password hash
 
 - Create a MongoDB Atlas cluster, database user, and allow the backend host in Atlas Network Access.
 - Deploy the `server` workspace as a Node service with `MONGODB_URI`, a secure `JWT_SECRET`, `NODE_ENV=production`, and `CLIENT_URL` set to your frontend origin. It listens on the platform `PORT`.
-- Deploy the `client` workspace as a static site. Set `VITE_API_URL` to the API origin plus `/api`. Build with `npm run build --workspace client` and publish `client/dist`.
+- Deploy the `frontend` workspace as a static site. Set `VITE_API_URL` to the API origin plus `/api`. Build with `npm run build --workspace frontend` and publish `frontend/dist`.
+
+For local frontend configuration, copy `frontend/.env.example` to `frontend/.env`. For Vercel, set `VITE_API_URL` in Project Settings → Environment Variables to your deployed backend URL ending in `/api`, then redeploy. Do not put MongoDB credentials or JWT secrets in the frontend; browser-visible `VITE_` variables must contain only public configuration.
 
 Deployment requires your Atlas and hosting accounts; this repository contains the configuration and instructions but has not been published to a hosting provider.
